@@ -1,1 +1,30 @@
-{"action":{"default_popup":"src/popup.html","default_title":"KuraBee 働き蜂ツール"},"description":"KuraBee（くらべえ）働き蜂のための道具。自分のランクとポイント、今週の募集テーマの確認と、開いているページからの価格取り込みができます。","host_permissions":["https://kurabee-jp.github.io/*"],"manifest_version":3,"name":"KuraBee 働き蜂ツール","permissions":["storage","activeTab","scripting"],"version":"0.1.0"}
+{
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "KuraBee 働き蜂ツール",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "description": "KuraBee（くらべえ）働き蜂のための道具。自分のランクとポイント、今週の募集テーマの確認と、開いているページからの価格取り込みができます。",
+  "host_permissions": [
+    "https://kurabee-jp.github.io/*"
+  ],
+  "manifest_version": 3,
+  "name": "KuraBee 働き蜂ツール",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "version": "0.1.1",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
