@@ -34,3 +34,12 @@ assert.strictEqual(extractPriceYen("送料 550円 商品価格 ¥12,800"), 12800
 assert.strictEqual(extractPriceYen("送料は800円、本体価格は45,000円です"), 45000);
 assert.strictEqual(extractPriceYen("月額 1,500円 のプラン"), null);
 console.log("extra price tests: passed");
+
+// 指示文の生成
+const { buildInstruction } = require("../src/logic.js");
+const ins = buildInstruction("ハク");
+assert.ok(ins.includes("ハク"));
+assert.ok(ins.includes("wanted.json"));
+assert.ok(!ins.includes("__BEE_NAME__"));
+assert.ok(buildInstruction("").includes("（自分の蜂の名前）"));
+console.log("instruction tests: passed");
