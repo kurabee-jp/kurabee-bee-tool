@@ -36,15 +36,39 @@
     };
   }
 
-  // ページ本文テキストから価格候補（円）を抜き出す。最初に見つかった妥当な額を返す
+  // ページ本文テキストから価格候補（円）を抜き出す。
+  // 送料・手数料など「価格でない金額」を避け、価格らしい文脈の額を優先する。
   function extractPriceYen(text) {
     if (!text) return null;
-    var m = text.match(/[¥￥]\s*([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)/) ||
-            text.match(/([0-9]{1,3}(?:,[0-9]{3})+|[0-9]{3,})\s*円/);
-    if (!m) return null;
-    var v = parseInt(m[1].replace(/,/g, ""), 10);
-    if (isNaN(v) || v < 100 || v > 100000000) return null;
-    return v;
+    var re = /[¥￥]\s*([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)|([0-9]{1,3}(?:,[0-9]{3})+|[0-9]{3,})\s*円/g;
+    var skipWords = ["送料", "配送料", "手数料", "代引き", "代引", "ポイント", "クーポン", "割引", "値引", "月額", "年額", "/月", "／月"];
+    var preferWords = ["価格", "税込", "販売価格", "本体価格", "お支払い", "合計", "落札価格", "即決"];
+    var fallback = null;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      var raw = m[1] || m[2];
+      var v = parseInt(String(raw).replace(/,/g, ""), 10);
+      if (isNaN(v) || v < 100 || v > 100000000) continue;
+      var before = text.slice(Math.max(0, m.index - 16), m.index);
+      var after = text.slice(m.index + m[0].length, m.index + m[0].length + 8);
+      // 金額に最も近いラベルで判定する（送料と価格が並ぶ文でも誤らない）
+      function lastPos(words, str) {
+        var p = -1;
+        for (var k = 0; k < words.length; k++) {
+          var q = str.lastIndexOf(words[k]);
+          if (q > p) p = q;
+        }
+        return p;
+      }
+      var skipPos = Math.max(lastPos(skipWords, before), lastPos(skipWords, after) >= 0 ? 999 : -1);
+      var preferPos = lastPos(preferWords, before);
+      var skip = skipPos > preferPos;
+      if (skip) continue;
+      var prefer = preferPos >= 0 || lastPos(preferWords, after) >= 0;
+      if (prefer) return v;
+      if (fallback === null) fallback = v;
+    }
+    return fallback;
   }
 
   // 取り込み結果を投稿用JSON（wanted.json の entry_schema 形式）に整える
