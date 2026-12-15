@@ -82,6 +82,16 @@ document.getElementById("bee-select").addEventListener("change", function (e) {
   renderStatus(contributors.find(function (b) { return b.id === id; }));
 });
 
+document.getElementById("copy-instruction").addEventListener("click", function () {
+  var sel = document.getElementById("bee-select");
+  var name = sel && sel.value ? sel.value : "";
+  var text = logic.buildInstruction(name);
+  navigator.clipboard.writeText(text).then(function () {
+    document.getElementById("instruction-result").innerHTML =
+      '<div class="small">コピーしました。自分のClaudeのチャットに貼ってください。</div>';
+  });
+});
+
 document.getElementById("capture").addEventListener("click", function () {
   var resultBox = document.getElementById("capture-result");
   resultBox.innerHTML = "";

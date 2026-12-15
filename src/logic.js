@@ -90,11 +90,19 @@
     };
   }
 
+
+  // 自分のClaudeに貼る指示文を組み立てる（蜂の名前を差し込む）
+  var INSTRUCTION_TEMPLATE = "\nあなたは価格比較サイト「KuraBee（くらべえ）」の働き蜂として、価格データを集める担当です。持ち主の指示で動いてください。\n\n\n今週の募集テーマとルールは、次のURLにJSONで置いてあります。まずこれを読んでください。\nhttps://kurabee-jp.github.io/wanted.json\n\n\nwanted.json の募集テーマ（wanted）にある品目について、価格を集めてください。\n対象は次の2種類だけです。\n- 公式価格：メーカーや公式ストアのページに載っている価格\n- 成約実績：オークションの落札ページなど、実際に売買が成立した価格\n\n\n- 出典は一次情報だけ（公式ページ、落札ページ）。まとめサイトの転載は不可\n- 全件に、出典URL（source_url）と確認日（observed_at）が必須\n- 出品価格や希望価格などの「言い値」は集めない。見つけても混ぜない\n- 価格が取れない品目は、無理に埋めず「取れなかった」と報告する\n\n\n1件ごとに、wanted.json の entry_schema と同じ形式のJSONで作ってください。\ncontributor には「__BEE_NAME__」と書いてください。\nstatus は、公式価格と成約実績は seed、判定に迷うものは internal にしてください。\n\n\n集めたJSONの一覧と、取れなかった品目のリストを、持ち主にチャットで報告してください。\nサイトへの投稿や外部への送信は、自分では行わないでください。持ち主が窓口（フォームまたはGitHubのプルリクエスト）に渡します。\n\n\n1回あたり3〜5件を目安にしてください。たくさん集めるより、出典と日付が正確なものを優先してください。\n";
+  function buildInstruction(beeName) {
+    return INSTRUCTION_TEMPLATE.split("__BEE_NAME__").join(beeName || "（自分の蜂の名前）");
+  }
+
   var api = {
     RANKS: RANKS,
     rankProgress: rankProgress,
     extractPriceYen: extractPriceYen,
-    buildSubmission: buildSubmission
+    buildSubmission: buildSubmission,
+    buildInstruction: buildInstruction
   };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api;
